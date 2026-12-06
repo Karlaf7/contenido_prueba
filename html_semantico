@@ -1,0 +1,299 @@
+02 - HTML semántico
+¿Qué es?
+
+HTML semántico es usar etiquetas que describen el significado de su contenido, en vez de usar <div> para todo.
+
+html
+<!-- NO semántico -->
+<div id="cabecera"> <div id="menu"> ... </div> </div>
+
+<!-- Semántico -->
+<header> <nav> ... </nav> </header>
+¿Por qué importa?
+Accesibilidad: los lectores de pantalla navegan por regiones (menú, contenido principal, pie).
+SEO: los buscadores entienden mejor la estructura y la importancia del contenido.
+Mantenimiento: el código es más legible.
+Consistencia: todos los desarrolladores usan el mismo vocabulario.
+Etiquetas semánticas de estructura
+Etiqueta	Uso
+<header>	Encabezado de la página o de una sección (logo, título, navegación)
+<nav>	Bloque de enlaces de navegación principales
+<main>	Contenido principal y único de la página (solo uno por página)
+<section>	Sección temática del contenido, normalmente con un encabezado
+<article>	Contenido independiente y reutilizable (noticia, post, comentario, tarjeta de producto)
+<aside>	Contenido relacionado pero secundario (barra lateral, publicidad, datos extra)
+<footer>	Pie de la página o de una sección (autor, copyright, contacto)
+<figure> / <figcaption>	Imagen, diagrama o código con su leyenda
+<address>	Información de contacto
+<time>	Fecha u hora legible por máquinas
+<mark>	Texto resaltado por relevancia
+<details> / <summary>	Contenido desplegable
+Estructura típica
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi blog</title>
+</head>
+<body>
+
+  <header>
+    <h1>Mi Blog de Tecnología</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/articulos">Artículos</a></li>
+        <li><a href="/contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Últimos artículos</h2>
+
+      <article>
+        <header>
+          <h3>Aprendiendo HTML semántico</h3>
+          <p>Publicado el <time datetime="2026-12-06">6 de diciembre de 2026</time></p>
+        </header>
+        <p>Contenido del artículo...</p>
+        <footer>
+          <p>Autor: Ana Pérez</p>
+        </footer>
+      </article>
+
+      <article>
+        <h3>Bootstrap vs Tailwind</h3>
+        <p>Otro artículo independiente...</p>
+      </article>
+    </section>
+
+    <aside>
+      <h2>Artículos populares</h2>
+      <ul>
+        <li><a href="#">Guía de CSS</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mi Blog. Todos los derechos reservados.</p>
+    <address>Contacto: <a href="mailto:hola@miblog.com">hola@miblog.com</a></address>
+  </footer>
+
+</body>
+</html>
+Diferencia section vs article vs div
+	Cuándo usarlo	Ejemplo
+<article>	El contenido tendría sentido solo, fuera de la página	Noticia, post, reseña, comentario
+<section>	Agrupa contenido temático de un mismo bloque, con título	"Servicios", "Quiénes somos"
+<div>	Solo agrupar para estilo o scripts, sin significado	Contenedor para layout
+
+Regla práctica: si no hay una etiqueta semántica adecuada, usa <div>. Si la hay, úsala.
+
+header y footer no son únicos
+
+Pueden aparecer dentro de <article> o <section> (cabecera del artículo, pie del artículo), no solo al inicio y final de la página.
+
+Otros elementos semánticos útiles
+html
+<!-- Contenido desplegable -->
+<details>
+  <summary>Ver más información</summary>
+  <p>Texto oculto hasta que se hace clic.</p>
+</details>
+
+<!-- Figura con leyenda -->
+<figure>
+  <img src="grafico.png" alt="Gráfico de ventas 2026">
+  <figcaption>Figura 1: Ventas por trimestre</figcaption>
+</figure>
+
+<!-- Abreviatura -->
+<abbr title="HyperText Markup Language">HTML</abbr>
+
+<!-- Cita con fuente -->
+<blockquote cite="https://fuente.com">
+  <p>Una cita relevante.</p>
+</blockquote>
+<cite>Título de la obra</cite>
+
+<!-- Progreso y medidas -->
+<progress value="70" max="100">70%</progress>
+<meter value="0.6">60%</meter>
+Accesibilidad complementaria (ARIA)
+
+Usar ARIA solo cuando HTML semántico no basta.
+
+html
+<nav aria-label="Navegación principal">...</nav>
+<button aria-label="Cerrar menú">X</button>
+<div role="alert">Error al enviar el formulario</div>
+
+Regla: "La primera regla de ARIA es no usar ARIA" si existe una etiqueta nativa que haga el trabajo.
+
+Otras prácticas de accesibilidad:
+
+alt descriptivo en todas las imágenes (vacío alt="" si es decorativa).
+label asociado a cada campo de formulario.
+Jerarquía correcta de encabezados (h1 → h2 → h3).
+Suficiente contraste de color.
+Todo debe poder usarse con teclado (Tab, Enter).
+Ejemplo: de div a semántico
+
+Antes:
+
+html
+<div class="header">
+  <div class="menu">...</div>
+</div>
+<div class="content">
+  <div class="post">...</div>
+  <div class="sidebar">...</div>
+</div>
+<div class="footer">...</div>
+
+Después:
+
+html
+<header>
+  <nav>...</nav>
+</header>
+<main>
+  <article>...</article>
+  <aside>...</aside>
+</main>
+<footer>...</footer>
+Preguntas típicas de prueba
+¿Qué es HTML semántico? Uso de etiquetas que describen el significado del contenido.
+¿Cuántos <main> puede haber? Uno por página.
+¿Cuándo usar <article>? Contenido autónomo y reutilizable.
+¿Qué etiqueta para enlaces de menú? <nav>.
+¿Para qué sirve <aside>? Contenido complementario o lateral.
+Ventajas: accesibilidad, SEO, legibilidad, mantenimiento.
+¿<div> y <span> son semánticos? No, son genéricos.
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. HTML Semántico
+¿Qué significa "semántico"?
+
+Semántico = que tiene significado. Usar etiquetas que describen qué es el contenido, no solo cómo se ve.
+
+❌ Sin semántica (todo div):
+
+html
+<div class="encabezado">...</div>
+<div class="menu">...</div>
+<div class="contenido">...</div>
+<div class="pie">...</div>
+
+✅ Con semántica:
+
+html
+<header>...</header>
+<nav>...</nav>
+<main>...</main>
+<footer>...</footer>
+¿Por qué importa?
+Accesibilidad: los lectores de pantalla entienden la estructura.
+SEO: Google entiende mejor tu página.
+Mantenimiento: el código se lee más fácil.
+Consistencia: todos los desarrolladores usan lo mismo.
+Etiquetas semánticas principales
+Etiqueta	Significado	Ejemplo de uso
+<header>	Encabezado de la página o de una sección	Logo, título, navegación
+<nav>	Menú de navegación principal	Lista de enlaces
+<main>	Contenido principal (solo uno por página)	El contenido único de la página
+<section>	Sección temática con su propio título	"Servicios", "Contacto"
+<article>	Contenido independiente que se entiende solo	Noticia, post de blog, comentario
+<aside>	Contenido relacionado pero secundario	Barra lateral, publicidad
+<footer>	Pie de página o de sección	Copyright, redes sociales
+<figure> + <figcaption>	Imagen/gráfico con su descripción	Foto con pie de foto
+<time>	Fecha u hora	<time datetime="2026-12-07">7 dic</time>
+Ejemplo completo de página semántica
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Blog</title>
+</head>
+<body>
+
+  <header>
+    <h1>Mi Blog de Tecnología</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/articulos">Artículos</a></li>
+        <li><a href="/contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h2>Aprendiendo CSS Grid</h2>
+      <p>Publicado el <time datetime="2026-12-01">1 de diciembre</time></p>
+      <p>Grid es un sistema de diseño en dos dimensiones...</p>
+
+      <figure>
+        <img src="grid.png" alt="Ejemplo de una cuadrícula con 3 columnas">
+        <figcaption>Una cuadrícula de 3 columnas</figcaption>
+      </figure>
+    </article>
+
+    <section>
+      <h2>Comentarios</h2>
+      <article>
+        <h3>Ana</h3>
+        <p>¡Muy buen artículo!</p>
+      </article>
+    </section>
+  </main>
+
+  <aside>
+    <h2>Artículos relacionados</h2>
+    <ul>
+      <li><a href="#">Flexbox para principiantes</a></li>
+    </ul>
+  </aside>
+
+  <footer>
+    <p>&copy; 2026 Mi Blog. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
+Diferencia clave: section vs article vs div
+Etiqueta	¿Cuándo usarla?
+<article>	Si el contenido tendría sentido por sí solo (si lo copias a otro sitio, se entiende)
+<section>	Para agrupar contenido del mismo tema, normalmente con un <h2>
+<div>	Cuando no hay ninguna etiqueta semántica adecuada (solo para agrupar/estilizar)
+Otras etiquetas con significado
+html
+<strong>Importante</strong>   <!-- importancia (no solo negrita) -->
+<em>Énfasis</em>              <!-- énfasis (no solo cursiva) -->
+<blockquote>Cita larga</blockquote>
+<code>console.log()</code>    <!-- código -->
+<mark>Resaltado</mark>
+<abbr title="HyperText Markup Language">HTML</abbr>
+<address>Contacto del autor</address>
+
+Ojo: <b> e <i> solo cambian el aspecto; <strong> y <em> aportan significado.
+
+Jerarquía de títulos
+Un solo <h1> por página.
+No saltarse niveles (h1 → h2 → h3, no h1 → h4).
+Los títulos no se usan para hacer texto grande: eso es trabajo de CSS.
+✅ Resumen rápido
+Semántico = etiquetas con significado (header, nav, main, section, article, aside, footer).
+Mejora accesibilidad, SEO y legibilidad.
+div y span son el último recurso, cuando nada semántico encaja.
+Un solo <main> y un solo <h1> por página.

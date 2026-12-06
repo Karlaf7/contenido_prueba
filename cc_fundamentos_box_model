@@ -1,0 +1,229 @@
+4. Fundamentos de CSS y Box Model
+¿Qué es CSS?
+
+CSS (Cascading Style Sheets) da estilo al HTML: colores, tamaños, fuentes, espacios, posiciones.
+
+Cómo conectar CSS al HTML
+html
+<!-- 1. Archivo externo (LA MEJOR OPCIÓN) -->
+<link rel="stylesheet" href="estilos.css">
+
+<!-- 2. Interno, dentro de <head> -->
+<style>
+  p { color: blue; }
+</style>
+
+<!-- 3. En línea (evitar) -->
+<p style="color: blue;">Hola</p>
+Sintaxis
+css
+selector {
+  propiedad: valor;
+  propiedad2: valor2;
+}
+css
+p {
+  color: red;
+  font-size: 18px;
+}
+p = selector (a quién aplica)
+color = propiedad
+red = valor
+Cada declaración termina en ;
+Selectores
+Selector	Ejemplo	Selecciona
+Etiqueta	p { }	Todos los <p>
+Clase	.tarjeta { }	Elementos con class="tarjeta"
+ID	#menu { }	El elemento con id="menu"
+Universal	* { }	Todo
+Descendiente	nav a { }	Los <a> dentro de <nav>
+Hijo directo	ul > li { }	li hijos directos de ul
+Agrupado	h1, h2 { }	Varios a la vez
+Pseudo-clase	a:hover { }	Cuando pasas el mouse
+Pseudo-elemento	p::first-line { }	Parte de un elemento
+css
+.boton { background: blue; }
+.boton:hover { background: darkblue; }     /* al pasar el mouse */
+input:focus { outline: 2px solid orange; } /* al enfocar */
+li:first-child { font-weight: bold; }
+li:nth-child(2n) { background: #eee; }     /* pares */
+Cascada, herencia y especificidad
+
+Cascada: si dos reglas chocan, gana la que tiene mayor especificidad; si empatan, gana la última.
+
+Especificidad (de menor a mayor):
+
+Etiqueta (p) → 1 punto
+Clase (.clase) → 10 puntos
+ID (#id) → 100 puntos
+Estilo en línea → 1000 puntos
+!important → gana a todo (evitar)
+
+Herencia: algunas propiedades pasan de padre a hijo (color, font-family, font-size), otras no (border, margin, padding).
+
+Colores y unidades
+Colores
+css
+color: red;                 /* nombre */
+color: #ff0000;             /* hexadecimal */
+color: rgb(255, 0, 0);      /* RGB */
+color: rgba(255, 0, 0, 0.5);/* con transparencia */
+color: hsl(0, 100%, 50%);   /* tono, saturación, luminosidad */
+Unidades
+Unidad	Tipo	Significado
+px	Absoluta	Píxeles
+%	Relativa	Porcentaje del elemento padre
+em	Relativa	Relativa al tamaño de fuente del elemento/padre
+rem	Relativa	Relativa al tamaño de fuente del <html> (16px por defecto) ✅ recomendada
+vw / vh	Relativa	1% del ancho / alto de la ventana
+css
+h1 { font-size: 2rem; }    /* 32px */
+.caja { width: 50%; height: 100vh; }
+Texto y fuentes
+css
+p {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;        /* o 700 */
+  font-style: italic;
+  color: #333;
+  text-align: center;       /* left | right | center | justify */
+  text-decoration: underline;
+  text-transform: uppercase;
+  line-height: 1.5;         /* interlineado */
+  letter-spacing: 1px;
+}
+EL BOX MODEL (modelo de caja) ⭐ MUY IMPORTANTE
+
+Todo elemento HTML es una caja rectangular. Cada caja tiene 4 capas (de adentro hacia afuera):
+
+┌──────────────────────────────┐
+│           MARGIN             │  ← espacio EXTERIOR (separa de otros)
+│  ┌────────────────────────┐  │
+│  │        BORDER          │  │  ← el borde
+│  │  ┌──────────────────┐  │  │
+│  │  │     PADDING      │  │  │  ← espacio INTERIOR (entre borde y contenido)
+│  │  │  ┌────────────┐  │  │  │
+│  │  │  │  CONTENT   │  │  │  │  ← el contenido (texto, imagen)
+│  │  │  └────────────┘  │  │  │
+│  │  └──────────────────┘  │  │
+│  └────────────────────────┘  │
+└──────────────────────────────┘
+Capa	Propiedad	Qué hace
+Content	width, height	El contenido
+Padding	padding	Espacio dentro del borde (el fondo SÍ se ve)
+Border	border	Línea alrededor
+Margin	margin	Espacio fuera del borde (siempre transparente)
+Ejemplo
+css
+.caja {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 30px;
+  background: lightblue;
+}
+Atajos (shorthand)
+css
+/* 1 valor: los 4 lados */
+padding: 10px;
+
+/* 2 valores: arriba-abajo | izquierda-derecha */
+padding: 10px 20px;
+
+/* 3 valores: arriba | izquierda-derecha | abajo */
+padding: 10px 20px 30px;
+
+/* 4 valores: arriba | derecha | abajo | izquierda (sentido del reloj) */
+padding: 10px 20px 30px 40px;
+
+Truco: T-R-B-L = Top, Right, Bottom, Left (como un reloj). Igual para margin.
+
+Lados individuales: margin-top, padding-left, border-bottom, etc.
+
+Borde
+css
+border: 2px solid red;     /* grosor | estilo | color */
+border-radius: 10px;       /* esquinas redondeadas */
+border-radius: 50%;        /* círculo (si es cuadrado) */
+
+Estilos: solid, dashed, dotted, double, none.
+
+box-sizing — LA PREGUNTA CLÁSICA ⭐
+
+Por defecto (content-box), width solo mide el contenido, y el padding y borde se suman:
+
+css
+.caja {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+}
+/* Ancho TOTAL = 200 + 20+20 + 5+5 = 250px 😱 */
+
+Con border-box, width incluye contenido + padding + borde:
+
+css
+.caja {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+}
+/* Ancho TOTAL = 200px ✅ (el contenido se encoge) */
+
+Reset recomendado (casi todos los proyectos lo usan):
+
+css
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+Margin: detalles importantes
+Centrar un bloque horizontalmente: margin: 0 auto; (requiere un width definido)
+Margin collapse (colapso de márgenes): los márgenes verticales de dos bloques consecutivos no se suman, se queda el mayor.
+css
+.a { margin-bottom: 30px; }
+.b { margin-top: 20px; }
+/* Distancia entre ellos: 30px (no 50px) */
+Los márgenes pueden ser negativos.
+display
+Valor	Comportamiento
+block	Ocupa todo el ancho, salta línea. Acepta width/height/margin
+inline	En línea. Ignora width/height y margin vertical
+inline-block	En línea, pero acepta width/height
+none	Desaparece (no ocupa espacio)
+flex	Contenedor Flexbox (ver archivo 5)
+grid	Contenedor Grid (ver archivo 6)
+
+visibility: hidden oculta pero sigue ocupando espacio; display: none no.
+
+overflow
+
+Qué pasa si el contenido se sale de la caja:
+
+css
+overflow: visible;  /* (por defecto) se sale */
+overflow: hidden;   /* se corta */
+overflow: scroll;   /* siempre barras */
+overflow: auto;     /* barras solo si hace falta */
+position
+Valor	Descripción
+static	Por defecto, flujo normal
+relative	Se mueve respecto a su posición original; sigue ocupando su espacio. Sirve de "referencia" para hijos absolutos
+absolute	Sale del flujo; se posiciona respecto al ancestro más cercano con position distinto de static
+fixed	Fijo respecto a la ventana (no se mueve al hacer scroll)
+sticky	Normal hasta que llega a cierto punto del scroll, luego se "pega"
+css
+.padre { position: relative; }
+.hijo  { position: absolute; top: 0; right: 0; }  /* esquina superior derecha del padre */
+
+.navbar { position: fixed; top: 0; width: 100%; }
+
+z-index controla qué elemento queda encima (solo funciona con position ≠ static).
+
+✅ Resumen rápido
+Selectores: etiqueta, .clase, #id. Especificidad: etiqueta < clase < id < inline.
+Box model: content → padding → border → margin.
+box-sizing: border-box hace que width incluya padding y borde.
+margin: 0 auto centra bloques. Orden de atajos: T-R-B-L.
+Usa rem para fuentes, %/vw para tamaños relativos.

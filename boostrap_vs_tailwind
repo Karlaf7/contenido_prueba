@@ -1,0 +1,109 @@
+11. Bootstrap vs Tailwind
+La diferencia fundamental
+	Bootstrap	Tailwind CSS
+Filosofía	Basado en componentes: te da piezas ya diseñadas (btn, card, navbar)	Utility-first: te da clases pequeñas (p-4, text-center) para construir tu propio diseño
+Analogía	Muebles prefabricados: rápido de armar, pero todos se parecen	Piezas de LEGO: más trabajo, pero haces lo que quieras
+El mismo botón en ambos
+
+Bootstrap:
+
+html
+<button class="btn btn-primary">Enviar</button>
+
+Tailwind:
+
+html
+<button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded">
+  Enviar
+</button>
+La misma tarjeta responsive en ambos
+
+Bootstrap:
+
+html
+<div class="container">
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Título</h5>
+          <p class="card-text">Contenido</p>
+          <a href="#" class="btn btn-primary">Ver más</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+Tailwind:
+
+html
+<div class="max-w-6xl mx-auto px-4">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="bg-white rounded-lg shadow p-6">
+      <h5 class="text-xl font-semibold mb-2">Título</h5>
+      <p class="text-gray-600 mb-4">Contenido</p>
+      <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Ver más</a>
+    </div>
+  </div>
+</div>
+Comparación detallada
+Aspecto	Bootstrap	Tailwind
+Enfoque	Componentes + algunas utilidades	Solo utilidades
+Componentes listos	✅ Sí (navbar, modal, carousel, accordion...)	❌ No (los construyes tú; existen librerías externas como DaisyUI, Flowbite)
+JavaScript incluido	✅ Sí (modales, dropdowns, etc.)	❌ No (usas el tuyo o librerías)
+Sistema de grilla	container / row / col-* (12 columnas)	Flexbox y Grid como utilidades (grid-cols-3, flex)
+Breakpoints	576, 768, 992, 1200, 1400 (sm md lg xl xxl)	640, 768, 1024, 1280, 1536 (sm md lg xl 2xl)
+Forma de aplicar responsive	col-md-6	md:w-1/2 (prefijo con :)
+Curva de aprendizaje	Más fácil al inicio	Hay que aprender muchas clases, luego es muy fluido
+Personalización	Variables Sass / CSS ($primary, --bs-primary)	Config / @theme (muy flexible, diseño propio)
+Apariencia por defecto	Se nota el "estilo Bootstrap"	Ningún estilo impuesto: diseño 100% tuyo
+Tamaño del CSS final	Más grande (incluye todo el framework)	Muy pequeño (solo las clases que usas)
+HTML resultante	Más limpio (pocas clases)	Más largo (muchas clases por elemento)
+Velocidad de prototipado	Muy rápida con componentes	Rápida una vez dominas las clases
+Reset de estilos	Reboot	Preflight
+Modo oscuro	data-bs-theme="dark"	dark: prefijo
+Equivalencias frecuentes
+Idea	Bootstrap	Tailwind
+Margen arriba	mt-3 (1rem)	mt-4 (1rem)
+Padding	p-3	p-4
+Texto centrado	text-center	text-center
+Texto azul	text-primary	text-blue-600
+Fondo oscuro	bg-dark	bg-gray-900
+Flex	d-flex	flex
+Centrar flex	justify-content-center align-items-center	justify-center items-center
+Ocultar en móvil	d-none d-md-block	hidden md:block
+Ancho 100%	w-100	w-full
+Bordes redondeados	rounded	rounded
+Sombra	shadow	shadow
+3 columnas en lg	col-lg-4	lg:w-1/3 o lg:grid-cols-3
+Botón	btn btn-primary	bg-blue-600 text-white px-4 py-2 rounded
+
+⚠️ Ojo con la escala de espaciado: en Bootstrap 3 = 1rem; en Tailwind 4 = 1rem (cada unidad es 0.25rem).
+
+¿Cuándo usar cada uno?
+Elige Bootstrap si...
+Necesitas prototipar rápido (paneles de administración, MVPs, proyectos académicos).
+Quieres componentes con JavaScript ya funcionando (modal, carousel).
+Tu equipo es principiante en CSS.
+No te importa que el diseño se vea "estándar".
+Quieres HTML más limpio.
+Elige Tailwind si...
+Quieres un diseño único y personalizado.
+Trabajas con React, Vue, Next.js u otro framework de componentes (reutilizas componentes y se evita la repetición).
+Te importa el peso final del CSS.
+Quieres consistencia con un sistema de diseño propio.
+Prefieres no salir del HTML para estilizar.
+Resumen en una frase
+Bootstrap: "Aquí tienes componentes hechos; personalízalos."
+Tailwind: "Aquí tienes herramientas; construye lo que quieras."
+Mitos comunes
+❌ "Tailwind es lo mismo que escribir CSS en línea (style)". → No: Tailwind tiene estados (hover:), responsive (md:), una escala de diseño consistente y se purga el CSS no usado. El style en línea no puede hacer nada de eso.
+❌ "Bootstrap está obsoleto". → No: sigue muy usado y mantenido (v5.3).
+❌ "Uno es mejor que otro". → Depende del proyecto, el equipo y las necesidades.
+❌ "Se pueden mezclar sin problemas". → Técnicamente se puede, pero no se recomienda: chocan estilos y nombres de clases (container, shadow, etc.).
+✅ Resumen rápido
+Bootstrap = componentes + grilla de 12 columnas + JS incluido. Fácil y rápido, diseño más uniforme.
+Tailwind = utilidades + diseño propio total. HTML más largo, CSS final liviano, sin JS ni componentes.
+Responsive: Bootstrap col-md-6 vs Tailwind md:w-1/2. Ambos son mobile first.
+Elige según velocidad vs personalización.

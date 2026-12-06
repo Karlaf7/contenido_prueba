@@ -1,0 +1,173 @@
+5. Flexbox
+¿Qué es?
+
+Flexbox es un sistema de diseño unidimensional: organiza elementos en una sola dirección (fila o columna). Ideal para menús, barras, tarjetas en fila, centrar cosas.
+
+Concepto base: contenedor e ítems
+html
+<div class="contenedor">   <!-- padre = flex container -->
+  <div class="item">1</div> <!-- hijos = flex items -->
+  <div class="item">2</div>
+  <div class="item">3</div>
+</div>
+css
+.contenedor {
+  display: flex;   /* ¡Activa Flexbox! */
+}
+
+Con solo eso, los hijos pasan a ponerse en fila, uno al lado del otro.
+
+Los dos ejes ⭐ (lo más importante)
+Eje principal (main axis)  →→→→→→→→→→→→→   (por defecto: horizontal)
+┌───────────────────────────────────────┐
+│ ┌────┐ ┌────┐ ┌────┐                  │ ↓ Eje transversal
+│ │ 1  │ │ 2  │ │ 3  │                  │   (cross axis)
+│ └────┘ └────┘ └────┘                  │   (por defecto: vertical)
+└───────────────────────────────────────┘
+Eje principal = la dirección de flex-direction.
+Eje transversal = perpendicular al principal.
+Si cambias a column, los ejes se intercambian.
+Propiedades del CONTENEDOR (padre)
+flex-direction — dirección del eje principal
+css
+flex-direction: row;            /* → (por defecto) */
+flex-direction: row-reverse;    /* ← */
+flex-direction: column;         /* ↓ */
+flex-direction: column-reverse; /* ↑ */
+justify-content — alinea en el eje principal
+css
+justify-content: flex-start;    /* al inicio (por defecto) */
+justify-content: flex-end;      /* al final */
+justify-content: center;        /* al centro */
+justify-content: space-between; /* espacio ENTRE ítems (extremos pegados) */
+justify-content: space-around;  /* espacio alrededor de cada ítem */
+justify-content: space-evenly;  /* espacio idéntico en todos lados */
+
+Visual (fila):
+
+flex-start:     [1][2][3]__________
+center:         _____[1][2][3]_____
+flex-end:       __________[1][2][3]
+space-between:  [1]______[2]______[3]
+space-around:   _[1]____[2]____[3]_
+space-evenly:   __[1]___[2]___[3]__
+align-items — alinea en el eje transversal
+css
+align-items: stretch;     /* estira (por defecto) */
+align-items: flex-start;  /* arriba */
+align-items: flex-end;    /* abajo */
+align-items: center;      /* centro vertical */
+align-items: baseline;    /* alinea por la línea base del texto */
+flex-wrap — ¿pueden pasar a otra línea?
+css
+flex-wrap: nowrap;  /* (por defecto) todo en una línea, se comprimen */
+flex-wrap: wrap;    /* si no caben, saltan a la siguiente línea ✅ responsive */
+gap — espacio entre ítems
+css
+gap: 20px;
+gap: 10px 30px;   /* filas | columnas */
+align-content
+
+Alinea varias líneas (solo funciona con flex-wrap: wrap y más de una línea).
+
+Atajo
+css
+flex-flow: row wrap;   /* flex-direction + flex-wrap */
+Propiedades de los ÍTEMS (hijos)
+flex-grow — cuánto puede crecer
+css
+.item { flex-grow: 1; }  /* ocupa el espacio sobrante */
+
+Si un ítem tiene flex-grow: 2 y otro 1, el primero recibe el doble del espacio sobrante.
+
+flex-shrink — cuánto puede encogerse
+css
+.item { flex-shrink: 0; } /* nunca se encoge */
+flex-basis — tamaño inicial (antes de crecer/encoger)
+css
+.item { flex-basis: 200px; }
+flex — atajo de los tres
+css
+.item { flex: 1; }          /* = 1 1 0 → todos del mismo tamaño */
+.item { flex: 0 0 200px; }  /* tamaño fijo 200px: no crece, no encoge */
+align-self — alineación individual
+css
+.item-especial { align-self: flex-end; }
+order — cambia el orden visual
+css
+.item { order: -1; } /* se va al principio */
+margin: auto en flex
+css
+.logo { margin-right: auto; }  /* empuja los demás ítems a la derecha */
+Ejemplos prácticos
+1. Centrar algo perfectamente (el truco más famoso)
+css
+.contenedor {
+  display: flex;
+  justify-content: center;  /* horizontal */
+  align-items: center;      /* vertical */
+  height: 100vh;
+}
+2. Barra de navegación
+html
+<nav class="navbar">
+  <div class="logo">MiLogo</div>
+  <ul class="menu">
+    <li>Inicio</li>
+    <li>Servicios</li>
+    <li>Contacto</li>
+  </ul>
+</nav>
+css
+.navbar {
+  display: flex;
+  justify-content: space-between;  /* logo a la izq, menú a la der */
+  align-items: center;
+  padding: 1rem;
+  background: #222;
+  color: white;
+}
+.menu {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+3. Tarjetas que se acomodan solas
+css
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.tarjeta {
+  flex: 1 1 250px;   /* crece, se encoge, base 250px */
+}
+
+Resultado: en pantalla grande hay varias por fila; en móvil, una por fila. ¡Responsive sin media queries!
+
+4. Layout con sidebar
+css
+.layout { display: flex; }
+.sidebar { flex: 0 0 250px; }  /* ancho fijo */
+.contenido { flex: 1; }        /* ocupa el resto */
+Tabla resumen de propiedades
+En el contenedor	Para qué
+display: flex	Activa flexbox
+flex-direction	Dirección (row/column)
+justify-content	Alineación en eje principal
+align-items	Alineación en eje transversal
+flex-wrap	Permitir salto de línea
+gap	Espacio entre ítems
+En los ítems	Para qué
+flex-grow	Crecer
+flex-shrink	Encoger
+flex-basis	Tamaño base
+flex	Atajo de los 3
+align-self	Alineación propia
+order	Orden visual
+✅ Resumen rápido
+display: flex en el padre → los hijos se organizan.
+justify-content = eje principal; align-items = eje transversal.
+flex-direction: column invierte los ejes.
+flex-wrap: wrap + flex: 1 1 250px = tarjetas responsive.
+Flexbox = 1 dimensión. Para 2 dimensiones (filas y columnas) → Grid.

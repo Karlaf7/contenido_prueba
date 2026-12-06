@@ -1,0 +1,371 @@
+01 html basico · MD
+01 - HTML básico
+
+HTML (HyperText Markup Language) es el lenguaje de marcado que define la estructura y el contenido de una página web. No es un lenguaje de programación. CSS da el estilo y JavaScript el comportamiento.
+
+1. Estructura de un documento
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Título de la pestaña</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Aquí va todo lo visible -->
+  <script src="app.js"></script>
+</body>
+</html>
+Parte	Para qué sirve
+<!DOCTYPE html>	Indica que es HTML5
+<html lang="es">	Raíz del documento; lang define el idioma
+<head>	Metadatos (no visibles): título, codificación, CSS
+<meta charset="UTF-8">	Permite tildes y ñ correctamente
+<meta name="viewport">	Hace la página responsive en móviles
+<title>	Texto de la pestaña del navegador
+<body>	Contenido visible
+2. Elementos, etiquetas y atributos
+html
+<a href="https://ejemplo.com" target="_blank">Ir al sitio</a>
+Etiqueta de apertura: <a ...>
+Contenido: Ir al sitio
+Etiqueta de cierre: </a>
+Atributos: href, target (pares nombre="valor")
+Elementos vacíos (sin cierre): <br>, <hr>, <img>, <input>, <meta>, <link>
+
+Atributos globales útiles: id (único), class (reutilizable), style, title, hidden, lang.
+
+3. Texto
+html
+<h1>Título principal (solo uno por página)</h1>
+<h2>Subtítulo</h2>
+<h3>Sub-subtítulo</h3>   <!-- hasta h6 -->
+
+<p>Un párrafo de texto.</p>
+<br>                      <!-- salto de línea -->
+<hr>                      <!-- línea horizontal -->
+
+<strong>Negrita (importancia)</strong>
+<em>Cursiva (énfasis)</em>
+<b>Negrita visual</b> <i>Cursiva visual</i>
+<mark>Resaltado</mark>
+<small>Texto pequeño</small>
+<del>Tachado</del> <ins>Insertado</ins>
+<sub>subíndice</sub> <sup>superíndice</sup>
+<code>código en línea</code>
+<pre>Texto
+   preformateado</pre>
+<blockquote>Cita larga</blockquote>
+<q>Cita corta</q>
+
+Pregunta típica: diferencia entre <strong> y <b>. <strong> indica importancia (semántico, lo leen los lectores de pantalla); <b> solo aplica negrita visual. Igual con <em> e <i>.
+
+4. Enlaces
+html
+<a href="pagina2.html">Enlace relativo</a>
+<a href="https://google.com" target="_blank" rel="noopener noreferrer">Externo en nueva pestaña</a>
+<a href="#seccion3">Ancla dentro de la página</a>
+<a href="mailto:correo@ejemplo.com">Enviar correo</a>
+<a href="tel:+573001234567">Llamar</a>
+<a href="archivo.pdf" download>Descargar</a>
+Ruta absoluta: URL completa (https://...).
+Ruta relativa: relativa al archivo actual (img/foto.jpg, ../index.html).
+target="_blank" abre en nueva pestaña; añade rel="noopener noreferrer" por seguridad.
+5. Imágenes
+html
+<img src="img/gato.jpg" alt="Gato durmiendo en un sofá" width="300" height="200">
+src: ruta de la imagen. alt: texto alternativo (obligatorio por accesibilidad y SEO).
+Formatos comunes: JPG (fotos), PNG (transparencia), SVG (vectorial), WebP (moderno y ligero), GIF.
+
+Imagen con pie de foto:
+
+html
+<figure>
+  <img src="img/paisaje.jpg" alt="Montañas al amanecer">
+  <figcaption>Montañas de Antioquia</figcaption>
+</figure>
+
+Imagen responsive por tamaño:
+
+html
+<picture>
+  <source media="(min-width: 800px)" srcset="grande.jpg">
+  <img src="pequena.jpg" alt="Descripción">
+</picture>
+6. Listas
+html
+<!-- Desordenada -->
+<ul>
+  <li>Manzana</li>
+  <li>Pera</li>
+</ul>
+
+<!-- Ordenada -->
+<ol type="1" start="1">
+  <li>Primero</li>
+  <li>Segundo</li>
+</ol>
+
+<!-- De definición -->
+<dl>
+  <dt>HTML</dt>
+  <dd>Lenguaje de marcado</dd>
+  <dt>CSS</dt>
+  <dd>Lenguaje de estilos</dd>
+</dl>
+
+<!-- Anidada -->
+<ul>
+  <li>Frutas
+    <ul>
+      <li>Mango</li>
+    </ul>
+  </li>
+</ul>
+7. Tablas
+html
+<table border="1">
+  <caption>Notas del curso</caption>
+  <thead>
+    <tr>
+      <th>Estudiante</th>
+      <th>Nota</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ana</td>
+      <td>4.5</td>
+    </tr>
+    <tr>
+      <td colspan="2">Celda que ocupa 2 columnas</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>Promedio</td>
+      <td>4.5</td>
+    </tr>
+  </tfoot>
+</table>
+Etiqueta	Función
+<table>	Tabla
+<tr>	Fila
+<th>	Celda de encabezado
+<td>	Celda de datos
+<thead> <tbody> <tfoot>	Secciones
+colspan / rowspan	Combinar columnas / filas
+8. Formularios
+html
+<form action="/enviar" method="post">
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+  <label for="correo">Correo:</label>
+  <input type="email" id="correo" name="correo" required>
+
+  <label for="clave">Contraseña:</label>
+  <input type="password" id="clave" name="clave" minlength="8">
+
+  <label for="edad">Edad:</label>
+  <input type="number" id="edad" name="edad" min="0" max="120">
+
+  <label for="fecha">Fecha:</label>
+  <input type="date" id="fecha" name="fecha">
+
+  <!-- Radio: mismo name, solo uno -->
+  <input type="radio" id="m" name="genero" value="m"> <label for="m">M</label>
+  <input type="radio" id="f" name="genero" value="f"> <label for="f">F</label>
+
+  <!-- Checkbox: varios -->
+  <input type="checkbox" id="acepto" name="acepto"> <label for="acepto">Acepto términos</label>
+
+  <!-- Select -->
+  <label for="pais">País:</label>
+  <select id="pais" name="pais">
+    <option value="co">Colombia</option>
+    <option value="mx" selected>México</option>
+  </select>
+
+  <!-- Textarea -->
+  <textarea name="mensaje" rows="4" cols="30"></textarea>
+
+  <button type="submit">Enviar</button>
+  <button type="reset">Limpiar</button>
+</form>
+
+Conceptos clave:
+
+action: a dónde se envían los datos. method: get (datos en la URL) o post (en el cuerpo, más seguro).
+name: nombre con el que viaja el dato. id: identificador para label for.
+<label for="x"> se asocia con <input id="x">: al hacer clic en la etiqueta se activa el campo.
+Validación nativa: required, minlength, maxlength, min, max, pattern.
+Tipos de input: text, password, email, number, tel, url, date, time, color, range, file, checkbox, radio, hidden, search.
+Agrupar campos: <fieldset><legend>Datos</legend> ... </fieldset>.
+9. Multimedia
+html
+<video src="video.mp4" controls width="400" poster="portada.jpg"></video>
+<audio src="audio.mp3" controls></audio>
+
+<iframe src="https://www.youtube.com/embed/ID" width="560" height="315" title="Video"></iframe>
+10. Contenedores genéricos
+html
+<div>Bloque (ocupa todo el ancho, salta de línea)</div>
+<span>En línea (solo el ancho del contenido)</span>
+Bloque: div, p, h1-h6, ul, ol, li, table, form, section.
+En línea: span, a, strong, em, img, input, button.
+11. Entidades HTML
+Entidad	Resultado
+&lt;	<
+&gt;	>
+&amp;	&
+&nbsp;	espacio sin salto
+&copy;	©
+&quot;	"
+12. Comentarios
+html
+<!-- Esto no se muestra en la página -->
+13. id vs class
+html
+<p id="intro" class="texto destacado">Hola</p>
+id: único en la página. En CSS se usa #intro.
+class: se puede repetir y combinar varias. En CSS se usa .texto.
+14. Buenas prácticas
+Siempre cerrar etiquetas y anidarlas correctamente (<b><i>..</i></b>, no cruzadas).
+Usar minúsculas en etiquetas.
+Siempre alt en imágenes y lang en <html>.
+Un solo <h1> por página; no saltar niveles de encabezado.
+Indentar el código.
+Validar en https://validator.w3.org
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1. Estructura de HTML
+¿Qué es HTML?
+
+HTML (HyperText Markup Language) es el lenguaje que define la estructura y el contenido de una página web. No da estilos (eso es CSS) ni lógica (eso es JavaScript).
+
+Se escribe con etiquetas (tags). La mayoría tienen apertura y cierre:
+
+html
+<p>Hola mundo</p>
+<p> = etiqueta de apertura
+Hola mundo = contenido
+</p> = etiqueta de cierre
+Todo junto = elemento
+
+Algunas etiquetas no se cierran (vacías): <img>, <br>, <hr>, <input>, <meta>, <link>.
+
+Estructura básica de un documento
+html
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi primera página</title>
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+  <body>
+    <h1>Bienvenido</h1>
+    <p>Este es mi sitio web.</p>
+    <script src="app.js"></script>
+  </body>
+</html>
+Explicación línea por línea
+Parte	Para qué sirve
+<!DOCTYPE html>	Le dice al navegador que es HTML5
+<html lang="es">	Raíz del documento. lang indica el idioma (importante para accesibilidad y SEO)
+<head>	Información invisible de la página (metadatos, título, CSS)
+<meta charset="UTF-8">	Codificación: permite tildes y ñ correctamente
+<meta name="viewport" ...>	Clave para responsive: ajusta el ancho al dispositivo móvil
+<title>	Texto de la pestaña del navegador
+<link rel="stylesheet">	Conecta un archivo CSS
+<body>	Todo lo visible en la página
+<script>	Conecta JavaScript (normalmente al final del body)
+Etiquetas más usadas
+Títulos y texto
+html
+<h1>Título principal (solo uno por página)</h1>
+<h2>Subtítulo</h2>
+<h3>Sub-subtítulo</h3>   <!-- hasta h6 -->
+
+<p>Un párrafo de texto.</p>
+<strong>Texto importante (negrita)</strong>
+<em>Texto enfatizado (cursiva)</em>
+<br>   <!-- salto de línea -->
+<hr>   <!-- línea horizontal -->
+Enlaces
+html
+<a href="https://google.com">Ir a Google</a>
+<a href="https://google.com" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+<a href="contacto.html">Página interna</a>
+<a href="#seccion2">Ir a una sección de la misma página</a>
+Imágenes
+html
+<img src="foto.jpg" alt="Descripción de la foto" width="300">
+src = ruta de la imagen
+alt = texto alternativo (obligatorio por accesibilidad; se lee si la imagen no carga o para lectores de pantalla)
+Listas
+html
+<!-- No ordenada (viñetas) -->
+<ul>
+  <li>Manzana</li>
+  <li>Pera</li>
+</ul>
+
+<!-- Ordenada (números) -->
+<ol>
+  <li>Paso 1</li>
+  <li>Paso 2</li>
+</ol>
+Tablas
+html
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Edad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ana</td>
+      <td>20</td>
+    </tr>
+  </tbody>
+</table>
+tr = fila, th = celda de encabezado, td = celda de datos
+Contenedores genéricos
+html
+<div>Bloque (ocupa todo el ancho, salta de línea)</div>
+<span>En línea (solo ocupa lo necesario)</span>
+Atributos
+
+Dan información extra a una etiqueta: nombre="valor".
+
+Atributo	Uso
+id	Identificador único en la página
+class	Nombre de grupo, se puede repetir (para CSS)
+style	Estilos en línea (evitar)
+href, src, alt	Enlaces e imágenes
+title	Tooltip al pasar el mouse
+html
+<p id="intro" class="texto grande">Hola</p>
+Elementos de bloque vs en línea
+Bloque (block)	En línea (inline)
+Empiezan en nueva línea	Siguen en la misma línea
+Ocupan todo el ancho	Ocupan solo su contenido
+div, p, h1-h6, ul, section	span, a, strong, em, img
+Reglas importantes
+Anidar correctamente: <p><strong>Hola</strong></p> ✅ — <p><strong>Hola</p></strong> ❌
+Los comentarios se escriben: <!-- esto es un comentario -->
+Solo un <h1> por página.
+Siempre poner alt en las imágenes.
+✅ Resumen rápido
+HTML = estructura. <head> = invisible, <body> = visible.
+<!DOCTYPE html>, lang, charset y viewport siempre.
+Etiquetas clave: h1-h6, p, a, img, ul/ol/li, table, div, span.

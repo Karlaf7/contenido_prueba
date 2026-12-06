@@ -1,0 +1,219 @@
+3. Accesibilidad y Formularios en HTML
+PARTE A: ACCESIBILIDAD (a11y)
+¿Qué es?
+
+Hacer que tu web pueda ser usada por todas las personas, incluyendo quienes tienen discapacidad visual, motriz, auditiva o cognitiva. Muchas usan lectores de pantalla (leen la página en voz alta) o navegan solo con teclado.
+
+Buenas prácticas esenciales
+1. Usar HTML semántico
+
+Es la base. Un <button> ya es accesible; un <div> que simula botón, no.
+
+html
+<!-- ✅ Bien -->
+<button>Enviar</button>
+
+<!-- ❌ Mal -->
+<div onclick="enviar()">Enviar</div>
+2. Texto alternativo en imágenes
+html
+<img src="perro.jpg" alt="Perro labrador corriendo en la playa">
+
+<!-- Imagen decorativa: alt vacío para que se ignore -->
+<img src="decoracion.png" alt="">
+3. Declarar el idioma
+html
+<html lang="es">
+4. Enlaces con texto descriptivo
+html
+<!-- ❌ Mal -->
+<a href="informe.pdf">Haz clic aquí</a>
+
+<!-- ✅ Bien -->
+<a href="informe.pdf">Descargar informe anual 2026 (PDF)</a>
+5. Jerarquía de títulos correcta
+
+h1 → h2 → h3, sin saltos.
+
+6. Contraste de color suficiente
+
+Texto y fondo deben contrastar bien (mínimo 4.5:1 según WCAG AA). Ej: gris claro sobre blanco ❌.
+
+7. Navegación por teclado
+Todo debe poder usarse con Tab, Enter, Espacio.
+Nunca quitar el outline del foco sin ofrecer una alternativa.
+tabindex="0" hace enfocable un elemento; tabindex="-1" lo quita del orden de tabulación.
+8. No depender solo del color
+
+Si un campo tiene error, no basta con ponerlo en rojo: añade también texto o un ícono.
+
+ARIA (Accessible Rich Internet Applications)
+
+Atributos que añaden información para tecnologías de asistencia.
+
+Regla de oro: "La primera regla de ARIA es no usar ARIA" si ya existe una etiqueta HTML nativa que haga lo mismo.
+
+Atributo	Para qué sirve	Ejemplo
+aria-label	Da nombre a un elemento sin texto visible	<button aria-label="Cerrar">✕</button>
+aria-labelledby	Usa otro elemento como etiqueta	aria-labelledby="titulo1"
+aria-describedby	Descripción adicional	Ayuda de un campo
+aria-hidden="true"	Oculta de lectores de pantalla	Íconos decorativos
+aria-live	Anuncia cambios dinámicos	Mensajes de éxito/error
+aria-expanded	Indica si un menú está abierto	aria-expanded="false"
+role	Define el rol del elemento	role="alert"
+html
+<button aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+<div role="alert">El formulario se envió con éxito</div>
+
+<nav aria-label="Navegación principal">...</nav>
+PARTE B: FORMULARIOS
+Estructura básica
+html
+<form action="/enviar" method="POST">
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" name="nombre" required>
+
+  <button type="submit">Enviar</button>
+</form>
+Atributo del <form>	Función
+action	URL a donde se envían los datos
+method	GET (datos en la URL, búsquedas) o POST (datos ocultos, formularios sensibles)
+<label> — muy importante
+
+Asocia un texto con su campo. Mejora accesibilidad y permite hacer clic en el texto para enfocar el campo.
+
+html
+<!-- Forma 1: con for + id (deben coincidir) -->
+<label for="correo">Correo:</label>
+<input type="email" id="correo" name="correo">
+
+<!-- Forma 2: envolviendo el input -->
+<label>
+  Correo:
+  <input type="email" name="correo">
+</label>
+Tipos de <input>
+html
+<input type="text">        <!-- texto -->
+<input type="email">       <!-- correo (valida formato) -->
+<input type="password">    <!-- oculta caracteres -->
+<input type="number" min="0" max="100">
+<input type="tel">         <!-- teléfono -->
+<input type="url">         <!-- dirección web -->
+<input type="date">        <!-- selector de fecha -->
+<input type="color">       <!-- selector de color -->
+<input type="range">       <!-- barra deslizante -->
+<input type="file">        <!-- subir archivo -->
+<input type="checkbox">    <!-- casilla (varias opciones) -->
+<input type="radio">       <!-- opción única entre varias -->
+<input type="submit">      <!-- botón de envío -->
+Otros elementos de formulario
+html
+<!-- Texto largo -->
+<textarea name="mensaje" rows="4" cols="30"></textarea>
+
+<!-- Lista desplegable -->
+<select name="pais" id="pais">
+  <option value="">Selecciona...</option>
+  <option value="co">Colombia</option>
+  <option value="mx">México</option>
+</select>
+
+<!-- Botones -->
+<button type="submit">Enviar</button>
+<button type="reset">Limpiar</button>
+<button type="button">Botón normal</button>
+Checkbox y Radio
+html
+<!-- Radio: mismo "name" = solo se elige uno -->
+<fieldset>
+  <legend>Género</legend>
+  <label><input type="radio" name="genero" value="f"> Femenino</label>
+  <label><input type="radio" name="genero" value="m"> Masculino</label>
+</fieldset>
+
+<!-- Checkbox: se pueden marcar varios -->
+<fieldset>
+  <legend>Intereses</legend>
+  <label><input type="checkbox" name="interes" value="web"> Web</label>
+  <label><input type="checkbox" name="interes" value="datos"> Datos</label>
+</fieldset>
+<fieldset> agrupa campos relacionados; <legend> es su título (accesibilidad).
+Atributos útiles de los campos
+Atributo	Función
+name	Nombre con el que se envía el dato (obligatorio para que se envíe)
+id	Identificador (se une al for del label)
+placeholder	Texto de ejemplo dentro del campo (no reemplaza al label)
+required	Campo obligatorio
+disabled	Campo desactivado
+readonly	Solo lectura
+value	Valor inicial
+min, max	Límites (números, fechas)
+minlength, maxlength	Largo del texto
+pattern	Expresión regular de validación
+autocomplete	Ayuda al autocompletado
+Validación nativa del navegador
+
+HTML valida sin JavaScript:
+
+html
+<input type="email" required>                          <!-- email obligatorio -->
+<input type="text" minlength="3" maxlength="20">
+<input type="number" min="18" max="99">
+<input type="text" pattern="[0-9]{10}" title="10 dígitos">
+Ejemplo completo: formulario accesible
+html
+<form action="/registro" method="POST">
+  <h2>Registro</h2>
+
+  <div>
+    <label for="nombre">Nombre completo *</label>
+    <input type="text" id="nombre" name="nombre" required autocomplete="name">
+  </div>
+
+  <div>
+    <label for="email">Correo electrónico *</label>
+    <input type="email" id="email" name="email" required
+           aria-describedby="ayuda-email" autocomplete="email">
+    <small id="ayuda-email">Nunca compartiremos tu correo.</small>
+  </div>
+
+  <div>
+    <label for="edad">Edad</label>
+    <input type="number" id="edad" name="edad" min="18" max="99">
+  </div>
+
+  <div>
+    <label for="pais">País</label>
+    <select id="pais" name="pais">
+      <option value="co">Colombia</option>
+      <option value="mx">México</option>
+    </select>
+  </div>
+
+  <fieldset>
+    <legend>¿Cómo nos conociste?</legend>
+    <label><input type="radio" name="origen" value="amigo"> Un amigo</label>
+    <label><input type="radio" name="origen" value="redes"> Redes sociales</label>
+  </fieldset>
+
+  <div>
+    <label for="mensaje">Mensaje</label>
+    <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+  </div>
+
+  <label>
+    <input type="checkbox" name="terminos" required>
+    Acepto los términos y condiciones
+  </label>
+
+  <button type="submit">Registrarme</button>
+</form>
+✅ Resumen rápido
+Accesibilidad: HTML semántico, alt, lang, contraste, teclado, aria-* solo cuando hace falta.
+Todo input necesita un <label> con for = id del input.
+name es lo que se envía; id sirve para el label y CSS.
+fieldset + legend para agrupar radios y checkboxes.
+required, type="email", min/max, pattern = validación sin JavaScript.
+placeholder NO reemplaza al label.

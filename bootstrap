@@ -1,0 +1,236 @@
+7. Introducción a Bootstrap: Grillas y Utilidades
+¿Qué es Bootstrap?
+
+Bootstrap es un framework CSS (con algo de JavaScript) creado por Twitter. Te da clases ya hechas para construir páginas responsive rápido, sin escribir mucho CSS. Versión actual: Bootstrap 5 (ya no necesita jQuery).
+
+Ventajas: rápido, responsive por defecto, componentes listos, mucha documentación.
+Desventajas: los sitios se parecen entre sí; incluye mucho CSS que quizá no uses.
+
+Cómo instalarlo (CDN, la forma más fácil)
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap</title>
+
+  <!-- CSS de Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <h1 class="text-primary">¡Hola Bootstrap!</h1>
+
+  <!-- JS de Bootstrap (necesario para modales, dropdowns, carousel, etc.) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+También se puede instalar con npm install bootstrap.
+
+EL SISTEMA DE GRILLA (GRID) ⭐
+
+Basado en Flexbox. Divide la página en 12 columnas.
+
+Estructura: container → row → col
+html
+<div class="container">
+  <div class="row">
+    <div class="col">Columna 1</div>
+    <div class="col">Columna 2</div>
+    <div class="col">Columna 3</div>
+  </div>
+</div>
+container = contenedor centrado con márgenes laterales
+row = fila (agrupa columnas)
+col = columna (las col sin número se reparten el ancho por igual)
+
+Regla de oro: las columnas siempre dentro de un row, y el row dentro de un container.
+
+Tipos de container
+Clase	Comportamiento
+.container	Ancho fijo según el breakpoint (centrado)
+.container-fluid	100% del ancho siempre
+.container-md	100% hasta md, luego ancho fijo
+Columnas con tamaño (suman 12)
+html
+<div class="row">
+  <div class="col-4">4 de 12 (33%)</div>
+  <div class="col-8">8 de 12 (66%)</div>
+</div>
+
+<div class="row">
+  <div class="col-3">3</div>
+  <div class="col-6">6</div>
+  <div class="col-3">3</div>
+</div>
+Si suman más de 12, las columnas sobrantes saltan a la siguiente línea.
+Breakpoints (puntos de quiebre) ⭐
+Prefijo	Nombre	Se activa desde...
+(ninguno) col-	Extra small	< 576px (siempre)
+sm col-sm-	Small	≥ 576px
+md col-md-	Medium	≥ 768px
+lg col-lg-	Large	≥ 992px
+xl col-xl-	Extra large	≥ 1200px
+xxl col-xxl-	Extra extra large	≥ 1400px
+
+Funcionan con mobile first: la clase aplica desde ese tamaño hacia arriba.
+
+Responsive con la grilla ⭐
+html
+<div class="row">
+  <div class="col-12 col-md-6 col-lg-4">Tarjeta 1</div>
+  <div class="col-12 col-md-6 col-lg-4">Tarjeta 2</div>
+  <div class="col-12 col-md-6 col-lg-4">Tarjeta 3</div>
+</div>
+
+Se lee así:
+
+Móvil (< 768px): col-12 → 1 tarjeta por fila (12/12)
+Tablet (≥ 768px): col-md-6 → 2 por fila (6/12)
+Escritorio (≥ 992px): col-lg-4 → 3 por fila (4/12)
+Más herramientas de la grilla
+Columnas automáticas por fila: row-cols-*
+html
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
+  <div class="col">A</div>
+  <div class="col">B</div>
+  <div class="col">C</div>
+  <div class="col">D</div>
+</div>
+
+→ 1 columna en móvil, 2 en tablet, 4 en escritorio.
+
+Offset (desplazar una columna)
+html
+<div class="col-md-4 offset-md-4">Centrada</div>
+Orden
+html
+<div class="col order-2">Primero en HTML, segundo visualmente</div>
+<div class="col order-1">...</div>
+Alineación (usa Flexbox)
+html
+<div class="row align-items-center justify-content-between">
+  ...
+</div>
+align-items-start | center | end (vertical)
+justify-content-start | center | end | between | around (horizontal)
+Espacio entre columnas: g-* (gutters)
+html
+<div class="row g-3">...</div>   <!-- separación en filas y columnas -->
+<div class="row gx-5">...</div>  <!-- solo horizontal -->
+<div class="row gy-2">...</div>  <!-- solo vertical -->
+CLASES DE UTILIDAD ⭐
+
+Son clases pequeñas que hacen una sola cosa. Las combinas en el HTML.
+
+Espaciado: margin y padding
+
+Formato: {propiedad}{lados}-{tamaño}
+Con breakpoint: {propiedad}{lados}-{breakpoint}-{tamaño}
+
+Propiedad	Lados	Tamaños
+m = margin	t top, b bottom, s start (izq), e end (der), x izq+der, y arriba+abajo, (vacío) todos	0 = 0, 1 = 0.25rem, 2 = 0.5rem, 3 = 1rem, 4 = 1.5rem, 5 = 3rem, auto
+p = padding		
+html
+<div class="m-3">margin 1rem en todos los lados</div>
+<div class="p-4">padding 1.5rem</div>
+<div class="mt-5">margin-top 3rem</div>
+<div class="px-3 py-2">padding horizontal 1rem, vertical 0.5rem</div>
+<div class="mx-auto" style="width:200px">centrado horizontal</div>
+<div class="mb-md-0 mb-3">margen abajo 1rem en móvil, 0 desde tablet</div>
+Colores
+html
+<!-- Texto -->
+<p class="text-primary">Azul</p>
+<p class="text-success">Verde</p>
+<p class="text-danger">Rojo</p>
+<p class="text-warning">Amarillo</p>
+<p class="text-muted">Gris</p>
+
+<!-- Fondo -->
+<div class="bg-primary text-white p-3">Fondo azul</div>
+<div class="bg-light">Fondo claro</div>
+<div class="bg-dark text-white">Fondo oscuro</div>
+
+Colores del tema: primary, secondary, success, danger, warning, info, light, dark.
+
+Texto
+html
+<p class="text-center">Centrado</p>
+<p class="text-end">Derecha</p>
+<p class="fw-bold">Negrita</p>
+<p class="fst-italic">Cursiva</p>
+<p class="fs-1">Tamaño grande (fs-1 a fs-6)</p>
+<p class="text-uppercase">mayúsculas</p>
+<p class="text-decoration-none">sin subrayado</p>
+<p class="text-truncate">Texto cortado con ...</p>
+Display
+html
+<div class="d-none">Oculto siempre</div>
+<div class="d-block">Bloque</div>
+<div class="d-none d-md-block">Oculto en móvil, visible desde md</div>
+<div class="d-md-none">Visible en móvil, oculto desde md</div>
+<div class="d-flex">Contenedor flex</div>
+Flexbox como utilidades
+html
+<div class="d-flex justify-content-between align-items-center">
+  <span>Izquierda</span>
+  <span>Derecha</span>
+</div>
+
+<div class="d-flex flex-column gap-3">...</div>
+<div class="d-flex flex-wrap">...</div>
+Bordes, sombras y tamaños
+html
+<div class="border">Borde</div>
+<div class="border border-danger border-3">Borde rojo grueso</div>
+<div class="rounded">Esquinas redondeadas</div>
+<div class="rounded-circle">Círculo</div>
+<div class="shadow">Sombra</div>
+<div class="shadow-lg">Sombra grande</div>
+
+<div class="w-50">Ancho 50%</div>
+<div class="w-100">Ancho 100%</div>
+<div class="h-100">Alto 100%</div>
+<div class="vh-100">Alto 100% de la ventana</div>
+Posición
+html
+<div class="position-relative">
+  <span class="position-absolute top-0 end-0">Esquina</span>
+</div>
+<div class="fixed-top">Fijo arriba</div>
+<div class="sticky-top">Pegajoso</div>
+Ejemplo completo con grilla + utilidades
+html
+<div class="container my-5">
+  <h1 class="text-center text-primary mb-4">Nuestros Productos</h1>
+
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="p-4 bg-light border rounded shadow-sm text-center">
+        <h3>Producto 1</h3>
+        <p class="text-muted">Descripción breve</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="p-4 bg-light border rounded shadow-sm text-center">
+        <h3>Producto 2</h3>
+        <p class="text-muted">Descripción breve</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="p-4 bg-light border rounded shadow-sm text-center">
+        <h3>Producto 3</h3>
+        <p class="text-muted">Descripción breve</p>
+      </div>
+    </div>
+  </div>
+</div>
+✅ Resumen rápido
+Bootstrap = framework con clases listas. Se instala con CDN (CSS + JS bundle).
+Grilla: container → row → col-*, 12 columnas.
+Breakpoints: sm 576, md 768, lg 992, xl 1200, xxl 1400. Mobile first.
+Patrón típico: col-12 col-md-6 col-lg-4.
+Utilidades: m-*, p-*, text-*, bg-*, d-*, d-flex, justify-content-*, align-items-*, w-*, rounded, shadow.
